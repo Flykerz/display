@@ -1,10 +1,8 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, passthroughImageService } from 'astro/config';
 
 export default defineConfig({
   site: 'https://theoschrive.com',
   image: {
-    service: {
-      provider: 'passthrough'
-    }
+    service: passthroughImageService()
   }
 });
