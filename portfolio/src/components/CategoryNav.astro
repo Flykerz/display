@@ -1,0 +1,27 @@
+---
+interface Props {
+  categories: string[];
+  basePath: string;
+}
+
+const {
+  categories,
+  basePath
+} = Astro.props;
+---
+
+<nav class="categories">
+
+  <a href={basePath}>
+    All
+  </a>
+
+  {
+    categories.map((category) => (
+      <a href={`${basePath}/${category}`}>
+        {category}
+      </a>
+    ))
+  }
+
+</nav>

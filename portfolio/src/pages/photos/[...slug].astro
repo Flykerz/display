@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+
+  const photos = await getCollection('photos');
+
+  return photos.map((photo) => ({
+    params: {
+      slug: photo.id
+    },
+
+    props: {
+      photo
+    }
+  }));
+}
+
+const { photo } = Astro.props;
+
+const { data } = photo;
+---
+
+<BaseLayout
+  title={`${data.title} — Photography`}
+>
+
+  <article class="work">
+
+    <div class="work-image">
+
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+      />
+
+    </div>
+
+
+    <aside class="work-info">
+
+      <p class="eyebrow">
+        Photography
+      </p>
+
+      <h1>
+        {data.title}
+      </h1>
+
+
+      {
+        data.description && (
+          <p class="work-description">
+            {data.description}
+          </p>
+        )
+      }
+
+
+      <dl class="metadata">
+
+        {
+          data.date && (
+            <>
+              <dt>Date</dt>
+              <dd>
+                {data.date.toLocaleDateString('fr-FR')}
+              </dd>
+            </>
+          )
+        }
+
+
+        {
+          data.location && (
+            <>
+              <dt>Location</dt>
+              <dd>{data.location}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.camera && (
+            <>
+              <dt>Camera</dt>
+              <dd>{data.camera}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.lens && (
+            <>
+              <dt>Lens</dt>
+              <dd>{data.lens}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.focalLength && (
+            <>
+              <dt>Focal length</dt>
+              <dd>{data.focalLength}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.aperture && (
+            <>
+              <dt>Aperture</dt>
+              <dd>{data.aperture}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.iso && (
+            <>
+              <dt>ISO</dt>
+              <dd>{data.iso}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.shutterSpeed && (
+            <>
+              <dt>Shutter speed</dt>
+              <dd>{data.shutterSpeed}</dd>
+            </>
+          )
+        }
+
+      </dl>
+
+
+      <a
+        href="/photos"
+        class="back-link"
+      >
+        ← Back to photography
+      </a>
+
+    </aside>
+
+  </article>
+
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+
+import { getCollection } from 'astro:content';
+
+const photos = await getCollection('photos');
+
+const categories = [
+  ...new Set(
+    photos.map((photo) => photo.data.category)
+  )
+];
+
+const sortedPhotos = [...photos].sort((a, b) => {
+  const dateA = a.data.date?.getTime() ?? 0;
+  const dateB = b.data.date?.getTime() ?? 0;
+
+  return dateB - dateA;
+});
+---
+
+<BaseLayout
+  title="Photography — Théo SCHRIVE"
+  description="Photography portfolio."
+>
+
+  <section class="portfolio">
+
+    <header class="portfolio-header">
+
+      <p class="eyebrow">
+        Portfolio
+      </p>
+
+      <h1>
+        Photography
+      </h1>
+
+      <p>
+        A selection of my photographic work.
+      </p>
+
+    </header>
+
+
+    <CategoryNav
+      categories={categories}
+      basePath="/photos"
+    />
+
+
+    <Gallery
+      items={sortedPhotos}
+      basePath="/photos"
+    />
+
+  </section>
+
+</BaseLayout>

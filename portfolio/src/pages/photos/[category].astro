@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+
+  const photos = await getCollection('photos');
+
+  const categories = [
+    ...new Set(
+      photos.map((photo) => photo.data.category)
+    )
+  ];
+
+  return categories.map((category) => ({
+    params: {
+      category
+    },
+
+    props: {
+      category,
+      photos: photos.filter(
+        (photo) =>
+          photo.data.category === category
+      )
+    }
+  }));
+}
+
+const {
+  category,
+  photos
+} = Astro.props;
+
+const allPhotos = await getCollection('photos');
+
+const categories = [
+  ...new Set(
+    allPhotos.map((photo) => photo.data.category)
+  )
+];
+---
+
+<BaseLayout
+  title={`${category} — Photography`}
+>
+
+  <section class="portfolio">
+
+    <header class="portfolio-header">
+
+      <p class="eyebrow">
+        Photography
+      </p>
+
+      <h1>
+        {category}
+      </h1>
+
+    </header>
+
+
+    <CategoryNav
+      categories={categories}
+      basePath="/photos"
+    />
+
+
+    <Gallery
+      items={photos}
+      basePath="/photos"
+    />
+
+  </section>
+
+</BaseLayout>

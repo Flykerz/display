@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+
+  const illustrations =
+    await getCollection('illustrations');
+
+  return illustrations.map(
+    (illustration) => ({
+      params: {
+        slug: illustration.id
+      },
+
+      props: {
+        illustration
+      }
+    })
+  );
+}
+
+const { illustration } = Astro.props;
+
+const { data } = illustration;
+---
+
+<BaseLayout
+  title={`${data.title} — Illustration`}
+>
+
+  <article class="work">
+
+    <div class="work-image">
+
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+      />
+
+    </div>
+
+
+    <aside class="work-info">
+
+      <p class="eyebrow">
+        Illustration
+      </p>
+
+      <h1>
+        {data.title}
+      </h1>
+
+
+      {
+        data.description && (
+          <p class="work-description">
+            {data.description}
+          </p>
+        )
+      }
+
+
+      <dl class="metadata">
+
+        {
+          data.date && (
+            <>
+              <dt>Date</dt>
+              <dd>
+                {data.date.toLocaleDateString('fr-FR')}
+              </dd>
+            </>
+          )
+        }
+
+
+        {
+          data.technique && (
+            <>
+              <dt>Technique</dt>
+              <dd>{data.technique}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.software && (
+            <>
+              <dt>Software</dt>
+              <dd>{data.software}</dd>
+            </>
+          )
+        }
+
+
+        {
+          data.dimensions && (
+            <>
+              <dt>Dimensions</dt>
+              <dd>{data.dimensions}</dd>
+            </>
+          )
+        }
+
+      </dl>
+
+
+      <a
+        href="/illustrations"
+        class="back-link"
+      >
+        ← Back to illustration
+      </a>
+
+    </aside>
+
+  </article>
+
+</BaseLayout>

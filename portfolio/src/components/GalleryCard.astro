@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: any;
+  title: string;
+  href: string;
+  alt: string;
+}
+
+const {
+  image,
+  title,
+  href,
+  alt
+} = Astro.props;
+---
+
+<a href={href} class="gallery-card">
+
+  <div class="gallery-card-image">
+    <Image
+      src={image}
+      alt={alt}
+      loading="lazy"
+    />
+  </div>
+
+  <div class="gallery-card-info">
+    <h2>{title}</h2>
+  </div>
+
+</a>

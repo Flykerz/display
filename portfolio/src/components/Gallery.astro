@@ -1,0 +1,28 @@
+---
+import GalleryCard from './GalleryCard.astro';
+
+interface Props {
+  items: any[];
+  basePath: string;
+}
+
+const {
+  items,
+  basePath
+} = Astro.props;
+---
+
+<div class="gallery">
+
+  {
+    items.map((item) => (
+      <GalleryCard
+        image={item.data.cover}
+        title={item.data.title}
+        alt={item.data.coverAlt}
+        href={`${basePath}/${item.id}`}
+      />
+    ))
+  }
+
+</div>
